@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+link_file() {
+  local src="$1"
+  local dst="$2"
+
+  mkdir -p "$(dirname "$dst")"
+
+  if [ -L "$dst" ] && [ "$(readlink -f "$dst")" = "$(readlink -f "$src")" ]; then
+    echo "OK (já linkado): $dst"
+    return
+  fi
+
+  if [ -e "$dst" ] || [ -L "$dst" ]; then
+    local backup="${dst}.bak.$(date +%Y%m%d%H%M%S)"
+    echo "Backup: $dst -> $backup"
+    mv "$dst" "$backup"
+  fi
+
+  ln -s "$src" "$dst"
+  echo "Linkado: $dst -> $src"
+}
+
+link_file "$DOTFILES_DIR/.config/ghostty/config.ghostty" "$HOME/.config/ghostty/config.ghostty"
+link_file "$DOTFILES_DIR/.config/systemd/user/app-com.mitchellh.ghostty.service.d/im.conf" "$HOME/.config/systemd/user/app-com.mitchellh.ghostty.service.d/im.conf"
+link_file "$DOTFILES_DIR/.XCompose" "$HOME/.XCompose"
+
+if command -v systemctl >/dev/null 2>&1; then
+  systemctl --user daemon-reload
+  echo "systemd --user recarregado. Reinicie o Ghostty (systemctl --user restart app-com.mitchellh.ghostty.service) para aplicar."
+fi
