@@ -9,7 +9,9 @@ Configurações de terminal e entrada de texto (acentos, aspas e cedilha) para L
   - Barra de abas sempre visível e integrada na barra de título (`window-decoration = client`, `gtk-titlebar-style = tabs`, `gtk-wide-tabs = false`)
   - Atalhos: `Ctrl+T` (nova aba) e `Ctrl+W` (fechar aba)
 - [`.config/environment.d/im.conf`](.config/environment.d/im.conf)
-  - Define `GTK_IM_MODULE=gtk-im-context-simple` globalmente na sessão `systemd --user` / KDE Plasma para que GTK 3 e GTK 4 leiam o `.XCompose` (cedilha e *dead keys* em todo o sistema)
+  - Define `XMODIFIERS=@im=fcitx` para apps XWayland (no KDE Plasma 6 Wayland, o KWin gerencia o Fcitx 5 nativamente via Teclado Virtual)
+- [`.config/fcitx5/profile`](.config/fcitx5/profile)
+  - Configura o Fcitx 5 com layout `us-intl` para aplicar o `.XCompose` em apps Wayland, Chromium/Brave e Electron (com `--enable-wayland-ime --wayland-text-input-version=3`)
 - [`.config/systemd/user/app-com.mitchellh.ghostty.service.d/im.conf`](.config/systemd/user/app-com.mitchellh.ghostty.service.d/im.conf)
   - Define `GTK_IM_MODULE=simple` no serviço systemd do Ghostty para corrigir *dead keys* (acentos e aspas) no GTK 4 + Wayland
 - [`.XCompose`](.XCompose)

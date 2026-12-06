@@ -26,11 +26,13 @@ link_file() {
 
 link_file "$DOTFILES_DIR/.config/ghostty/config.ghostty" "$HOME/.config/ghostty/config.ghostty"
 link_file "$DOTFILES_DIR/.config/environment.d/im.conf" "$HOME/.config/environment.d/im.conf"
+link_file "$DOTFILES_DIR/.config/fcitx5/profile" "$HOME/.config/fcitx5/profile"
 link_file "$DOTFILES_DIR/.config/systemd/user/app-com.mitchellh.ghostty.service.d/im.conf" "$HOME/.config/systemd/user/app-com.mitchellh.ghostty.service.d/im.conf"
 link_file "$DOTFILES_DIR/.XCompose" "$HOME/.XCompose"
 
 if command -v systemctl >/dev/null 2>&1; then
-  systemctl --user set-environment GTK_IM_MODULE=gtk-im-context-simple
+  systemctl --user unset-environment GTK_IM_MODULE 2>/dev/null || true
+  systemctl --user set-environment XMODIFIERS=@im=fcitx
   systemctl --user daemon-reload
-  echo "systemd --user recarregado. Faça logoff/login para aplicar o cedilha em todo o sistema."
+  echo "systemd --user recarregado. Ative 'Fcitx 5' em Configurações do Sistema -> Teclado -> Teclado Virtual e faça logoff/login."
 fi
