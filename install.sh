@@ -25,10 +25,12 @@ link_file() {
 }
 
 link_file "$DOTFILES_DIR/.config/ghostty/config.ghostty" "$HOME/.config/ghostty/config.ghostty"
+link_file "$DOTFILES_DIR/.config/environment.d/im.conf" "$HOME/.config/environment.d/im.conf"
 link_file "$DOTFILES_DIR/.config/systemd/user/app-com.mitchellh.ghostty.service.d/im.conf" "$HOME/.config/systemd/user/app-com.mitchellh.ghostty.service.d/im.conf"
 link_file "$DOTFILES_DIR/.XCompose" "$HOME/.XCompose"
 
 if command -v systemctl >/dev/null 2>&1; then
+  systemctl --user set-environment GTK_IM_MODULE=gtk-im-context-simple
   systemctl --user daemon-reload
-  echo "systemd --user recarregado. Reinicie o Ghostty (systemctl --user restart app-com.mitchellh.ghostty.service) para aplicar."
+  echo "systemd --user recarregado. Faça logoff/login para aplicar o cedilha em todo o sistema."
 fi
