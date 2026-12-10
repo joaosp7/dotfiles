@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+APPIMAGE="${STIRLING_PDF_APPIMAGE:-$HOME/.local/bin/Stirling-PDF-linux-x86_64.AppImage}"
+
+if [ ! -x "$APPIMAGE" ]; then
+  echo "Stirling PDF AppImage não encontrado ou sem permissão de execução: $APPIMAGE" >&2
+  exit 1
+fi
+
+for lib in \
+  /usr/lib/libwayland-client.so \
+  /usr/lib64/libwayland-client.so \
+  /usr/lib/x86_64-linux-gnu/libwayland-client.so; do
+  if [ -e "$lib" ]; then
+    export LD_PRELOAD="${lib}${LD_PRELOAD:+:$LD_PRELOAD}"
+    break
+  fi
+done
+
+exec "$APPIMAGE" "$@"

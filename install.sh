@@ -29,6 +29,16 @@ link_file "$DOTFILES_DIR/.config/environment.d/im.conf" "$HOME/.config/environme
 link_file "$DOTFILES_DIR/.config/fcitx5/profile" "$HOME/.config/fcitx5/profile"
 link_file "$DOTFILES_DIR/.config/systemd/user/app-com.mitchellh.ghostty.service.d/im.conf" "$HOME/.config/systemd/user/app-com.mitchellh.ghostty.service.d/im.conf"
 link_file "$DOTFILES_DIR/.XCompose" "$HOME/.XCompose"
+link_file "$DOTFILES_DIR/.local/bin/stirling-pdf" "$HOME/.local/bin/stirling-pdf"
+link_file "$DOTFILES_DIR/.local/share/applications/stirling-pdf.desktop" "$HOME/.local/share/applications/stirling-pdf.desktop"
+
+if command -v update-desktop-database >/dev/null 2>&1; then
+  update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
+fi
+
+if command -v kbuildsycoca6 >/dev/null 2>&1; then
+  kbuildsycoca6 --noincremental 2>/dev/null || true
+fi
 
 if command -v systemctl >/dev/null 2>&1; then
   systemctl --user unset-environment GTK_IM_MODULE 2>/dev/null || true

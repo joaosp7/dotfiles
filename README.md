@@ -16,6 +16,8 @@ Configurações de terminal e entrada de texto (acentos, aspas e cedilha) para L
   - Define `GTK_IM_MODULE=simple` no serviço systemd do Ghostty para corrigir *dead keys* (acentos e aspas) no GTK 4 + Wayland
 - [`.XCompose`](.XCompose)
   - Mapeia `'` + `c` → `ç` e `'` + `C` → `Ç` no layout `us (intl)` com locale `en_US.UTF-8`
+- [`.local/bin/stirling-pdf`](.local/bin/stirling-pdf) e [`.local/share/applications/stirling-pdf.desktop`](.local/share/applications/stirling-pdf.desktop)
+  - Wrapper e atalho `.desktop` para o AppImage do Stirling PDF com `LD_PRELOAD` da `libwayland-client.so` do sistema, corrigindo tela cinza/vazia (`EGL_BAD_PARAMETER`) no WebKitGTK + Wayland
 
 ## Instalação
 
